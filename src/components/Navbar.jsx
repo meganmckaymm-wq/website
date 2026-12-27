@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { site, navLinks } from '../data/content';
+import { site, navLinks, startHref } from '../data/content';
+
+const linkHref = (l) => (l.href === '#find-fit' ? startHref() : l.href);
 import Button from './Button';
 
 export default function Navbar() {
@@ -37,7 +39,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="rounded-full px-4 py-2 font-display text-[0.95rem] font-medium transition hover:bg-blush/70">
+              <a href={linkHref(l)} className="rounded-full px-4 py-2 font-display text-[0.95rem] font-medium transition hover:bg-blush/70">
                 {l.label}
               </a>
             </li>
@@ -67,7 +69,7 @@ export default function Navbar() {
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a
-                  href={l.href}
+                  href={linkHref(l)}
                   onClick={() => setOpen(false)}
                   className="block rounded-2xl px-4 py-3 font-display text-2xl font-semibold hover:bg-blush/70"
                 >

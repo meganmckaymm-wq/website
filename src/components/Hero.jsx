@@ -85,24 +85,21 @@ export default function Hero() {
           <p className="mt-7 max-w-xl text-xl leading-relaxed text-wine sm:text-2xl">
             I help lifestyle, beauty and sustainable brands show up consistently online, with strategy, content and design handled in one place. {site.tagline}
           </p>
-          <div className="mt-9 grid gap-3 sm:flex sm:flex-wrap">
-            <Button href="#contact" className="w-full sm:w-auto">Book an intro chat</Button>
-            <Button href="#work" variant="secondary" arrow={false} className="w-full sm:w-auto">
-              See my work
-            </Button>
-          </div>
-          <div className="mt-10 max-w-xl">
-            <p className="font-display text-sm font-semibold uppercase tracking-widest text-wine/70">Where are you at? Find your fit</p>
+          <div className="mt-9 max-w-xl">
+            <p className="font-display text-lg font-semibold">Where should you start?</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <a href={startHref('small')} className="rounded-3xl bg-sky px-5 py-4 font-display font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
+              <a href={startHref('small')} className="rounded-3xl bg-sky px-5 py-4 font-display text-lg font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
                 Just starting or a small business
-                <span className="mt-1 block text-sm font-normal text-wine">Start small, grow when you are ready</span>
+                <span className="mt-1 block font-sans text-base font-normal text-wine">Show me where to start</span>
               </a>
-              <a href={startHref('established')} className="rounded-3xl bg-blush px-5 py-4 font-display font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
+              <a href={startHref('established')} className="rounded-3xl bg-blush px-5 py-4 font-display text-lg font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
                 An established business
-                <span className="mt-1 block text-sm font-normal text-wine">A stronger, steadier presence</span>
+                <span className="mt-1 block font-sans text-base font-normal text-wine">Show me the best fit</span>
               </a>
             </div>
+            <p className="mt-4 text-base text-wine">
+              Or <a href="#work" className="font-semibold underline underline-offset-4">see my work</a>
+            </p>
           </div>
           <ul className="mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-wine/20 pt-6">
             {[['216K', 'views reached'], ['10,000+', 'reached for a B2B brand'], ['ADCN', 'award finalist']].map(([n, l]) => (
