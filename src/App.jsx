@@ -1,16 +1,12 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import Marquee from './components/Marquee';
 import About from './components/About';
-import Experience from './components/Experience';
 import Services from './components/Services';
 import FindFit from './components/FindFit';
 import Work from './components/Work';
 import ProjectPage from './components/ProjectPage';
-import Niches from './components/Niches';
 import Results from './components/Results';
-import Process from './components/Process';
 import StickyCTA from './components/StickyCTA';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
@@ -120,14 +116,10 @@ function Site() {
         ) : (
           <>
             <Hero />
-            <Marquee />
             <Results />
             <Services />
             <Work />
-            <Niches />
             <About />
-            <Experience />
-            <Process />
             <CTA />
           </>
         )}
