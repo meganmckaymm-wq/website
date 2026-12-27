@@ -6,7 +6,7 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Services from './components/Services';
 import Pricing from './components/Pricing';
-import SmallBudget from './components/SmallBudget';
+import FindFit from './components/FindFit';
 import Work from './components/Work';
 import ProjectPage from './components/ProjectPage';
 import Niches from './components/Niches';
@@ -33,6 +33,8 @@ const readRoute = () => {
   if (pathMode) {
     const m = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
     if (m) return { slug: decodeURIComponent(m[1]), hash };
+    const st = window.location.pathname.match(/^\/start(?:\/(small|established))?\/?$/);
+    if (st) return { slug: null, start: st[1] || 'any', hash: '' };
     const seg = window.location.pathname.replace(/^\/|\/$/g, '');
     if (sectionIds.includes(seg)) return { slug: null, hash: seg };
     if (sectionIds.includes(hash)) {
@@ -47,6 +49,7 @@ const readRoute = () => {
     }
     return { slug: null, hash };
   }
+  if (hash === 'start' || hash.startsWith('start-')) return { slug: null, start: hash.slice(6) || 'any', hash: '' };
   return { slug: hash.startsWith('project-') ? hash.slice('project-'.length) : null, hash };
 };
 
@@ -60,7 +63,7 @@ function useRoute() {
       if (!a || (a.target && a.target !== '_self')) return;
       const href = a.getAttribute('href');
       const onProject = /^\/work\//.test(window.location.pathname);
-      if (href.startsWith('/work/')) {
+      if (href.startsWith('/work/') || href.startsWith('/start')) {
         e.preventDefault();
         window.history.pushState(null, '', href);
         update();
@@ -85,11 +88,11 @@ function useRoute() {
 }
 
 function Site() {
-  const { slug, hash, n } = useRoute();
+  const { slug, start, hash, n } = useRoute();
 
   useEffect(() => {
     const go = () => {
-      if (slug) {
+      if (slug || start) {
         window.scrollTo(0, 0);
         return;
       }
@@ -99,7 +102,7 @@ function Site() {
     };
     const id = window.requestAnimationFrame(go);
     return () => window.cancelAnimationFrame(id);
-  }, [hash, slug, n]);
+  }, [hash, slug, start, n]);
 
   return (
     <>
@@ -113,6 +116,8 @@ function Site() {
       <main id="main">
         {slug ? (
           <ProjectPage slug={slug} />
+        ) : start ? (
+          <FindFit key={start} initialType={start === 'any' ? null : start} />
         ) : (
           <>
             <Hero />
@@ -125,12 +130,11 @@ function Site() {
             <Experience />
             <Process />
             <Pricing />
-            <SmallBudget />
             <CTA />
           </>
         )}
       </main>
-      {slug && <CTA />}
+      {(slug || start) && <CTA />}
       <StickyCTA />
       <Footer />
       <PricesDialog />

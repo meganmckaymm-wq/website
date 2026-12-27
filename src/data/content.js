@@ -385,6 +385,7 @@ const pathRoutes =
   typeof window.claude === 'undefined' &&
   !/github\.io$/.test(window.location.hostname);
 export const projectHref = (p) => (pathRoutes ? `/work/${p.slug}` : `#project-${p.slug}`);
+export const startHref = (type) => (pathRoutes ? (type ? `/start/${type}` : '/start') : type ? `#start-${type}` : '#start');
 
 export const niches = [
   {
@@ -481,36 +482,124 @@ export const howItWorks = [
   { icon: 'TrendingUp', title: 'Grow together', text: 'We look at what works, keep doing it and tweak the rest, so your channels keep getting better.' },
 ];
 
-/* Entry points for smaller budgets. Prices are fixed and exclude 21% VAT. */
-export const smallBudget = {
-  eyebrow: 'Smaller budget?',
-  intro:
-    'Not ready for a monthly package? Start with one clear piece of work. These have fixed prices (excl. 21% VAT), and you can grow into a package later.',
-  options: [
-    {
-      name: 'Social media audit',
-      price: '\u20ac250',
-      per: 'One-off',
-      tone: 'sky',
-      text: 'Find out what is working and what is not on one platform, with five clear recommendations.',
-    },
-    {
-      name: 'Colour and type kit',
-      price: '\u20ac350',
-      per: 'One-off',
-      tone: 'blush',
-      text: 'A colour palette, fonts and a one-page style sheet, so everything you post looks like one brand.',
-    },
-    {
-      name: 'Content Starter',
-      price: '\u20ac450',
-      per: 'Per month',
-      tone: 'butter',
-      text: '4 pieces a month for 1 platform: 2 graphics, 1 carousel and 1 short video, with captions and scheduling. 3-month minimum.',
-    },
+
+/* "Find your fit": a short guide that points people to the right service. No prices on purpose. */
+export const findFit = {
+  types: [
+    { id: 'small', title: 'Just starting or a small business', text: 'A small team or a new brand, with a modest budget and a lot to do.', tone: 'sky' },
+    { id: 'established', title: 'An established business', text: 'A brand with an audience that wants a stronger, more consistent presence.', tone: 'blush' },
   ],
-  budgetTitle: 'Tell me your budget',
-  budgetText:
-    'Pick the range closest to yours. I will reply with what I can do for it. I adjust the scope to fit, not the quality.',
-  budgets: ['Under \u20ac500', '\u20ac500\u2013\u20ac1,000', '\u20ac1,000 or more'],
+  needs: [
+    { id: 'plan', title: 'A plan', text: 'I am not sure what to post or why it is not working.' },
+    { id: 'look', title: 'A look for my brand', text: 'I need colours, fonts or a logo that feel like me.' },
+    { id: 'content', title: 'Content made for me', text: 'I want someone to create and post it regularly.' },
+  ],
+  depth: {
+    'small:look': {
+      q: 'What do you already have?',
+      options: [
+        { id: 'a', title: 'A logo, but no palette or fonts', text: 'I mostly need a consistent look.', rec: 'colour-kit' },
+        { id: 'b', title: 'I need a logo as well', text: 'I want the basics of a brand, done properly.', rec: 'logo-essentials' },
+      ],
+    },
+    'established:look': {
+      q: 'How big is the job?',
+      options: [
+        { id: 'a', title: 'Refresh what I have', text: 'Update my logo, colours and fonts.', rec: 'logo-essentials' },
+        { id: 'b', title: 'A full identity', text: 'A complete, consistent identity across all channels.', rec: 'full-identity' },
+      ],
+    },
+    'established:plan': {
+      q: 'How many platforms are you on?',
+      options: [
+        { id: 'a', title: 'One main platform', text: 'I want a clear plan for where I am strongest.', rec: 'strategy' },
+        { id: 'b', title: 'Two or more', text: 'I want a plan that connects my channels and my brand.', rec: 'brand-strategy' },
+      ],
+    },
+    'established:content': {
+      q: 'How much support do you want?',
+      options: [
+        { id: 'a', title: 'Steady content on one platform', text: 'A consistent, good-looking feed.', rec: 'essentials' },
+        { id: 'b', title: 'Content plus strategy and reporting', text: 'Two platforms, a strategy call and a monthly report.', rec: 'growth' },
+        { id: 'c', title: 'Full creative support', text: 'Three platforms, strategy, reporting and quarterly reviews.', rec: 'full-partner' },
+      ],
+    },
+  },
+  direct: {
+    'small:plan': 'audit',
+    'small:content': 'starter',
+  },
+  recs: {
+    audit: {
+      name: 'Social media audit',
+      kind: 'One-off project',
+      why: 'The fastest way to find out what is working and what is not, before you spend time or money on content.',
+      items: ['A look at one platform and two competitors', 'A short report with five clear recommendations', 'A 30-minute call to talk it through'],
+      next: 'When you are ready, we can grow into regular content together.',
+    },
+    'colour-kit': {
+      name: 'Colour and type kit',
+      kind: 'One-off project',
+      why: 'A palette and fonts make everything you post look like one brand, without a full rebrand.',
+      items: ['A colour palette with exact colour codes', 'A font pairing', 'A one-page style sheet, shown on a few mock-ups'],
+      next: 'Later, a logo or monthly content can build on this.',
+    },
+    'logo-essentials': {
+      name: 'Logo and brand essentials',
+      kind: 'One-off project',
+      why: 'The basics of a brand, done properly: a logo (new or refreshed), colours, fonts and a short guide to use them.',
+      items: ['A logo, with a main and an alternative version', 'Colour palette and font pairing', 'A short brand guide'],
+      next: 'Social media templates and monthly content can follow.',
+    },
+    'full-identity': {
+      name: 'Full brand identity',
+      kind: 'One-off project',
+      why: 'A complete visual identity you can use across social media, your website and everything else.',
+      items: ['A logo suite with two concept directions', 'Colour palette, typography and a brand guide with tone of voice', 'Social media templates and a brand workshop'],
+      next: 'It pairs well with a monthly content package afterwards.',
+    },
+    starter: {
+      name: 'Content Starter',
+      kind: 'Monthly, 3-month minimum',
+      why: 'A steady start on one platform, with branded content made for you and a rhythm you can keep up.',
+      items: ['A few designed posts, a carousel and a short video each month', 'Captions, scheduling and a content calendar', 'A simple plan to start from'],
+      next: 'As you grow, we can move up to a bigger monthly package.',
+    },
+    strategy: {
+      name: 'Social media strategy',
+      kind: 'One-off project',
+      why: 'A clear plan for the platform that matters most: who it is for, what to post and how to keep it going.',
+      items: ['Audience, content pillars and tone of voice', 'A posting rhythm you can keep up', 'A strategy document and a walkthrough call'],
+      next: 'I can also create the content, if you would like.',
+    },
+    'brand-strategy': {
+      name: 'Brand content strategy',
+      kind: 'One-off project',
+      why: 'One strategy that connects your brand, your audience and all your channels.',
+      items: ['Positioning, audience profiles and key messages', 'The role of each platform', 'A three-month content roadmap and a workshop'],
+      next: 'A monthly package can bring the strategy to life.',
+    },
+    essentials: {
+      name: 'Essentials',
+      kind: 'Monthly, 3-month minimum',
+      why: 'Consistent, good-looking content on one platform, handled for you.',
+      items: ['Designed posts, carousels and short videos every month', 'Captions, scheduling and a content calendar', 'Two rounds of revisions per batch'],
+      next: 'You can move up to a more strategic package at any time.',
+    },
+    growth: {
+      name: 'Growth',
+      kind: 'Monthly, 3-month minimum',
+      why: 'A more strategic and active presence on two platforms, with regular check-ins.',
+      items: ['More content across two platforms', 'A monthly strategy call and a monthly report', 'Two rounds of revisions per batch'],
+      next: 'If you need even more support, there is a fuller package.',
+    },
+    'full-partner': {
+      name: 'Full Creative Partner',
+      kind: 'Monthly, 3-month minimum',
+      why: 'Comprehensive creative and social media support across three platforms.',
+      items: ['The most content, across three platforms', 'Monthly strategy calls and a quarterly strategy review', 'Monthly reports with recommendations'],
+      next: 'We start with an intro chat to make sure it fits.',
+    },
+  },
+  recMap: { strategy: 'strategy', 'brand-strategy': 'brand-strategy' },
 };
