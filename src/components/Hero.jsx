@@ -1,4 +1,4 @@
-import { Heart, Sparkles } from 'lucide-react';
+import { ArrowRight, Heart, Sparkles } from 'lucide-react';
 import { projectHref, startHref, site } from '../data/content';
 import { useProjects } from '../content/ContentContext';
 import Button from './Button';
@@ -86,15 +86,19 @@ export default function Hero() {
             I help lifestyle, beauty and sustainable brands show up consistently online, with strategy, content and design handled in one place. {site.tagline}
           </p>
           <div className="mt-9 max-w-xl">
-            <p className="font-display text-lg font-semibold">Where should you start?</p>
+            <p className="font-display text-lg font-semibold">Where should you start? Tap the one that fits you.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-              <a href={startHref('small')} className="rounded-3xl bg-sky px-5 py-4 font-display text-lg font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
-                Just starting or a small business
-                <span className="mt-1 block font-sans text-base font-normal text-wine">Show me where to start</span>
+              <a href={startHref('small')} className="group flex items-center justify-between gap-3 rounded-full border-2 border-wine bg-sky py-4 pl-6 pr-4 font-display text-lg font-semibold leading-snug shadow-[4px_4px_0_0_#835e48] transition duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#835e48] active:translate-y-0.5 active:shadow-none">
+                <span>Just starting or a small business</span>
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-wine text-paper transition group-hover:translate-x-0.5">
+                  <ArrowRight className="size-5" />
+                </span>
               </a>
-              <a href={startHref('established')} className="rounded-3xl bg-blush px-5 py-4 font-display text-lg font-semibold leading-snug transition hover:-translate-y-0.5 hover:shadow-pop">
-                An established business
-                <span className="mt-1 block font-sans text-base font-normal text-wine">Show me the best fit</span>
+              <a href={startHref('established')} className="group flex items-center justify-between gap-3 rounded-full border-2 border-wine bg-blush py-4 pl-6 pr-4 font-display text-lg font-semibold leading-snug shadow-[4px_4px_0_0_#835e48] transition duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#835e48] active:translate-y-0.5 active:shadow-none">
+                <span>An established business</span>
+                <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-wine text-paper transition group-hover:translate-x-0.5">
+                  <ArrowRight className="size-5" />
+                </span>
               </a>
             </div>
             <p className="mt-4 text-base text-wine">

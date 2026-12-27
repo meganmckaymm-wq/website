@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Check, Mail } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Mail } from 'lucide-react';
 import { findFit, site } from '../data/content';
 import Reveal from './Reveal';
 import SectionHeading, { Accent } from './SectionHeading';
@@ -11,10 +11,13 @@ function Choice({ title, text, tone, onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className={`flex h-full w-full flex-col rounded-[2rem] p-7 text-left shadow-soft transition duration-200 hover:-translate-y-1 ${tones[tone] || 'bg-paper'}`}
+      className={`group flex h-full w-full flex-col rounded-[2rem] border-2 border-wine p-7 text-left shadow-[4px_4px_0_0_#835e48] transition duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#835e48] active:translate-y-0.5 active:shadow-none ${tones[tone] || 'bg-paper'}`}
     >
       <span className="font-display text-2xl font-semibold leading-tight">{title}</span>
       <span className="mt-3 text-lg leading-relaxed text-wine">{text}</span>
+      <span aria-hidden="true" className="mt-5 grid size-10 place-items-center self-end rounded-full bg-wine text-paper transition group-hover:translate-x-0.5">
+        <ArrowRight className="size-5" />
+      </span>
     </button>
   );
 }
