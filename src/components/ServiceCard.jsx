@@ -1,4 +1,5 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { startHref } from '../data/content';
 
 const serviceTones = {
   blush: { card: 'bg-blush text-wine', icon: 'bg-paper text-wine', tag: 'border-wine/40', blob: 'bg-paper/50', arrow: 'bg-wine text-blush' },
@@ -27,12 +28,13 @@ export default function ServiceCard({ service }) {
           </li>
         ))}
       </ul>
-      <span
-        aria-hidden="true"
-        className={`absolute bottom-6 right-6 grid size-10 place-items-center rounded-full opacity-0 transition duration-300 group-hover:rotate-45 group-hover:opacity-100 ${t.arrow}`}
+      <a
+        href={startHref()}
+        className="relative mt-auto inline-flex items-center gap-2 self-start pt-6 font-display text-base font-semibold underline underline-offset-4"
       >
-        <ArrowUpRight className="size-5" />
-      </span>
+        Find your fit
+        <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+      </a>
     </article>
   );
 }

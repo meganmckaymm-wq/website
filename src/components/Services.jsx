@@ -16,13 +16,13 @@ export default function Services() {
                 A creative team of one, <Accent>on your side.</Accent>
               </>
             }
-            intro="Pick one service or let me run the whole feed. Everything is made to work together."
+            intro="Start with one thing, or let me run your feed. Everything is made to work together."
           />
         </Reveal>
-        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {services.map((s, i) => (
-            <li key={s.title} className={i % 3 === 1 ? 'lg:mt-12' : ''}>
-              <Reveal delay={(i % 3) * 90} className="h-full">
+            <li key={s.title} className={i % 2 === 1 ? 'lg:mt-12' : ''}>
+              <Reveal delay={(i % 4) * 90} className="h-full">
                 <ServiceCard service={s} />
               </Reveal>
             </li>
