@@ -6,6 +6,7 @@ import About from './components/About';
 import Experience from './components/Experience';
 import Services from './components/Services';
 import Pricing from './components/Pricing';
+import SmallBudget from './components/SmallBudget';
 import Work from './components/Work';
 import ProjectPage from './components/ProjectPage';
 import Niches from './components/Niches';
@@ -124,6 +125,7 @@ function Site() {
             <Experience />
             <Process />
             <Pricing />
+            <SmallBudget />
             <CTA />
           </>
         )}

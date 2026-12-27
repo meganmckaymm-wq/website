@@ -480,3 +480,37 @@ export const howItWorks = [
   { icon: 'Video', title: 'I create', text: 'Content, design and editing, made to look and sound like you, so you can get on with running your business.' },
   { icon: 'TrendingUp', title: 'Grow together', text: 'We look at what works, keep doing it and tweak the rest, so your channels keep getting better.' },
 ];
+
+/* Entry points for smaller budgets. Prices are fixed and exclude 21% VAT. */
+export const smallBudget = {
+  eyebrow: 'Smaller budget?',
+  intro:
+    'Not ready for a monthly package? Start with one clear piece of work. These have fixed prices (excl. 21% VAT), and you can grow into a package later.',
+  options: [
+    {
+      name: 'Social media audit',
+      price: '\u20ac250',
+      per: 'One-off',
+      tone: 'sky',
+      text: 'Find out what is working and what is not on one platform, with five clear recommendations.',
+    },
+    {
+      name: 'Colour and type kit',
+      price: '\u20ac350',
+      per: 'One-off',
+      tone: 'blush',
+      text: 'A colour palette, fonts and a one-page style sheet, so everything you post looks like one brand.',
+    },
+    {
+      name: 'Content Starter',
+      price: '\u20ac450',
+      per: 'Per month',
+      tone: 'butter',
+      text: '4 pieces a month for 1 platform: 2 graphics, 1 carousel and 1 short video, with captions and scheduling. 3-month minimum.',
+    },
+  ],
+  budgetTitle: 'Tell me your budget',
+  budgetText:
+    'Pick the range closest to yours. I will reply with what I can do for it. I adjust the scope to fit, not the quality.',
+  budgets: ['Under \u20ac500', '\u20ac500\u2013\u20ac1,000', '\u20ac1,000 or more'],
+};
